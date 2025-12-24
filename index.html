@@ -1,0 +1,408 @@
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Primal OS: La Ciencia de la Respiración y la Salud Humana</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .perspective-lg {
+            perspective: 2000px;
+        }
+        .rotate-3d {
+            transform: rotateY(-15deg) rotateX(5deg) rotateZ(2deg);
+            transition: transform 0.5s ease;
+            box-shadow: 25px 25px 50px -12px rgba(0, 0, 0, 0.7);
+        }
+        .rotate-3d:hover {
+            transform: rotateY(0deg) rotateX(0deg) rotateZ(0deg);
+        }
+        .text-3d {
+            text-shadow: 
+                0 0 20px rgba(255,255,255,0.2),
+                0 1px 0 #ccc, 
+                0 2px 0 #c9c9c9, 
+                0 3px 0 #bbb, 
+                0 4px 0 #b9b9b9, 
+                0 10px 20px rgba(0,0,0,0.8);
+        }
+        .text-3d-green {
+            text-shadow: 
+                0 0 25px rgba(34,197,94,0.4),
+                0 1px 0 #166534, 
+                0 2px 0 #14532d, 
+                0 3px 0 #064e3b, 
+                0 10px 20px rgba(0,0,0,0.8);
+        }
+        .video-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -20;
+            overflow: hidden;
+        }
+        .video-container video {
+            min-width: 100%;
+            min-height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%) brightness(0.4);
+        }
+
+        /* Breathing Animations */
+        @keyframes breathe {
+            0%, 100% { transform: scale(0.8); }
+            50% { transform: scale(1.2); }
+        }
+        @keyframes shallow-breathe {
+            0%, 100% { transform: scale(0.95); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 1; }
+        }
+        .breathing-circle {
+            animation: breathe 8s ease-in-out infinite;
+        }
+        .shallow-circle {
+            animation: shallow-breathe 1.5s ease-in-out infinite;
+        }
+        .pulse-ring {
+            animation: breathe 8s ease-in-out infinite;
+            opacity: 0.3;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 overflow-x-hidden selection:bg-green-500/30">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-slate-950/90 backdrop-blur-md py-4 border-b-2 border-black">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="text-2xl font-black tracking-tighter">
+                <span class="text-white">PRIMAL</span><span class="text-green-500">OS</span>
+            </div>
+            <a href="https://prityaa379.gumroad.com/l/mmetwp" class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg text-sm font-bold transition-all uppercase tracking-wider border border-black">
+                Guía
+            </a>
+        </div>
+    </nav>
+
+    <!-- Visual Comparison: Shallow vs Deep -->
+    <section class="pt-32 pb-12 bg-slate-950">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12 reveal active">
+                <h2 class="text-3xl md:text-4xl font-black text-white mb-4">¿Estás respirando de forma incorrecta?</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto">Comprende la diferencia entre estos dos tipos. La mayoría de las personas respiran de forma "superficial" sin saberlo, lo cual es perjudicial para la salud.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- Shallow Breathing Visual -->
+                <div class="bg-red-950/20 border-2 border-red-900/50 p-8 rounded-3xl flex flex-col items-center text-center reveal active">
+                    <div class="mb-6 relative">
+                        <div class="w-32 h-32 bg-red-500/20 rounded-full flex items-center justify-center shallow-circle">
+                            <div class="w-16 h-16 bg-red-600 rounded-full shadow-[0_0_30px_rgba(220,38,38,0.5)]"></div>
+                        </div>
+                        <div class="absolute -top-2 -right-2 bg-red-600 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-tighter">Peligroso</div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-red-400 mb-3">Respiración Superficial</h3>
+                    <ul class="text-slate-300 text-sm space-y-2">
+                        <li class="flex items-center gap-2 justify-center"><i data-lucide="x-circle" class="w-4 h-4 text-red-500"></i> Solo se utiliza la parte superior del pecho</li>
+                        <li class="flex items-center gap-2 justify-center"><i data-lucide="x-circle" class="w-4 h-4 text-red-500"></i> La respiración es rápida y corta</li>
+                        <li class="flex items-center gap-2 justify-center"><i data-lucide="alert-triangle" class="w-4 h-4 text-red-500"></i> Crea un estado constante de 'estrés'</li>
+                    </ul>
+                </div>
+
+                <!-- Deep Breathing Visual -->
+                <div class="bg-green-950/20 border-2 border-green-900/50 p-8 rounded-3xl flex flex-col items-center text-center reveal active">
+                    <div class="mb-6 relative">
+                        <div class="w-32 h-32 bg-green-500/20 rounded-full flex items-center justify-center breathing-circle">
+                            <div class="w-20 h-20 bg-green-500 rounded-full shadow-[0_0_30px_rgba(34,197,94,0.5)]"></div>
+                        </div>
+                        <div class="absolute -top-2 -right-2 bg-green-600 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-tighter">Ideal</div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-green-400 mb-3">Respiración Profunda</h3>
+                    <ul class="text-slate-300 text-sm space-y-2">
+                        <li class="flex items-center gap-2 justify-center"><i data-lucide="check-circle" class="w-4 h-4 text-green-500"></i> Uso completo del diafragma (abdomen)</li>
+                        <li class="flex items-center gap-2 justify-center"><i data-lucide="check-circle" class="w-4 h-4 text-green-500"></i> Respiración lenta, profunda y rítmica</li>
+                        <li class="flex items-center gap-2 justify-center"><i data-lucide="zap" class="w-4 h-4 text-green-500"></i> Calma la mente y aumenta la energía</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Breathing Game Section -->
+    <section id="breathing-game" class="py-12 bg-slate-950 border-b border-slate-800">
+        <div class="container mx-auto px-6 flex flex-col items-center">
+            <div class="text-center mb-10 reveal">
+                <h2 class="text-2xl md:text-3xl font-bold text-green-500 mb-2">Practica ahora...</h2>
+                <p class="text-slate-400">Sincroniza tu respiración con el círculo</p>
+                <!-- Timer Display -->
+                <div id="breath-timer" class="mt-4 inline-block px-4 py-1 bg-green-500/10 border border-green-500/20 rounded-full text-green-500 text-xs font-bold uppercase tracking-widest">
+                    Faltan 3 respiraciones para más información
+                </div>
+            </div>
+            
+            <div class="relative flex items-center justify-center w-64 h-64 md:w-80 md:h-80">
+                <!-- Outer Rings -->
+                <div class="absolute w-full h-full rounded-full border-2 border-green-500/20 pulse-ring"></div>
+                <div class="absolute w-4/5 h-4/5 rounded-full border-2 border-green-500/40 pulse-ring" style="animation-delay: 0.5s;"></div>
+                
+                <!-- Main Breathing Circle -->
+                <div class="breathing-circle w-48 h-48 md:w-56 md:h-56 bg-gradient-to-br from-green-400 to-green-700 rounded-full flex items-center justify-center shadow-[0_0_50px_rgba(34,197,94,0.4)]">
+                    <span id="breath-instruction" class="text-white font-black text-xl md:text-2xl transition-all duration-1000">Inhala</span>
+                </div>
+            </div>
+
+            <div class="mt-12 flex flex-col items-center gap-6 reveal">
+                <div class="flex gap-4">
+                    <div class="flex items-center gap-2 px-4 py-2 bg-slate-900 rounded-full border border-slate-700">
+                        <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                        <span class="text-sm font-bold">4 segundos adentro</span>
+                    </div>
+                    <div class="flex items-center gap-2 px-4 py-2 bg-slate-900 rounded-full border border-slate-700">
+                        <div class="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></div>
+                        <span class="text-sm font-bold">4 segundos afuera</span>
+                    </div>
+                </div>
+
+                <!-- Skip Button -->
+                <button onclick="skipBreathing()" class="group flex items-center gap-2 text-slate-500 hover:text-green-400 transition-all text-sm font-medium">
+                    Omitir práctica y leer la información
+                    <i data-lucide="chevron-down" class="w-4 h-4 group-hover:translate-y-1 transition-transform"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hero Section with Video Background -->
+    <section id="hero-section" class="relative min-h-screen flex items-center pt-20 pb-20 overflow-hidden">
+        <div class="video-container">
+            <video autoplay loop muted playsinline>
+                <source src="https://player.vimeo.com/external/517729210.sd.mp4?s=d09016a132e0e0f3c0b0a8e0e0f3c0b0a8e0e0f3&profile_id=164&oauth2_token_id=57447761" type="video/mp4">
+                Tu navegador no soporta el tag de video.
+            </video>
+        </div>
+        
+        <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/80 to-transparent -z-10"></div>
+        <div class="absolute inset-0 bg-slate-950/30 -z-10"></div>
+        
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="flex flex-col space-y-8 reveal">
+                    <div class="inline-flex w-fit items-center gap-2 px-4 py-1 rounded-full border-2 border-black bg-stone-800/50 text-stone-300 text-xs font-bold uppercase tracking-widest">
+                        Perspectiva Especial de Salud
+                    </div>
+                    
+                    <h1 class="text-6xl md:text-8xl font-black leading-tight tracking-tight text-white">
+                        <span class="text-3d block">El Secreto y la</span>
+                        <span class="text-green-500 italic text-3d-green">Ciencia</span>
+                    </h1>
+                    
+                    <div class="max-w-xl bg-black/80 p-6 md:p-8 rounded-2xl border-2 border-green-600/30 shadow-[0_0_40px_-10px_rgba(34,197,94,0.4)]">
+                        <p class="text-xl md:text-2xl font-medium text-white">
+                            Esta investigación es un estudio profundo del <span class="text-green-400 font-bold underline decoration-green-500/50 decoration-2 underline-offset-4">proceso respiratorio natural</span> del cuerpo humano.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                        <a href="https://prityaa379.gumroad.com/l/mmetwp" class="bg-green-600 text-white text-center px-10 py-5 rounded-xl font-bold text-lg hover:bg-green-700 shadow-lg shadow-green-900/40 transition-all border-2 border-black">
+                            Leer información completa
+                        </a>
+                        <div class="flex items-center gap-3 text-white font-bold border-2 border-black px-10 py-5 rounded-xl justify-center bg-stone-800/30">
+                            <span class="text-green-400">Edición Digital</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative perspective-lg reveal hidden lg:block">
+                    <div class="absolute -inset-10 bg-green-500 rounded-full blur-[120px] opacity-20 -z-10"></div>
+                    <div class="rotate-3d rounded-2xl overflow-hidden border-4 border-black">
+                        <img src="https://i.ibb.co/spG7xRgZ/a8k1clxpx2du0syyxi6qlg3s4r51.png" alt="Primal OS 3D Cover" class="w-full h-auto object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Informative Section -->
+    <section class="py-24 bg-slate-900 border-y-2 border-black">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-black mb-6 text-white text-3d">Consecuencias de una respiración incorrecta</h2>
+                <p class="text-slate-400 text-lg max-w-2xl mx-auto">Según las investigaciones, el estilo de vida moderno ha provocado varios cambios en nuestra forma de respirar:</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-slate-800 p-10 rounded-2xl border-2 border-black shadow-sm hover:shadow-green-900/10 transition-all reveal">
+                    <div class="w-12 h-12 bg-green-900/30 rounded-lg flex items-center justify-center mb-6 border border-black">
+                        <i data-lucide="brain" class="w-6 h-6 text-green-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-white">Salud Mental</h3>
+                    <p class="text-slate-400">Una respiración incorrecta reduce el oxígeno al cerebro, lo que aumenta el estrés y la ansiedad.</p>
+                </div>
+                
+                <div class="bg-slate-800 p-10 rounded-2xl border-2 border-black shadow-sm hover:shadow-green-900/10 transition-all reveal">
+                    <div class="w-12 h-12 bg-green-900/30 rounded-lg flex items-center justify-center mb-6 border border-black">
+                        <i data-lucide="battery-low" class="w-6 h-6 text-green-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-white">Fatiga Física</h3>
+                    <p class="text-slate-400">La falta de energía adecuada en las células provoca fatiga y letargo durante todo el día.</p>
+                </div>
+                
+                <div class="bg-slate-800 p-10 rounded-2xl border-2 border-black shadow-sm hover:shadow-green-900/10 transition-all reveal">
+                    <div class="w-12 h-12 bg-green-900/30 rounded-lg flex items-center justify-center mb-6 border border-black">
+                        <i data-lucide="heart-pulse" class="w-6 h-6 text-green-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-white">Sistema Inmunológico</h3>
+                    <p class="text-slate-400">Un ritmo respiratorio incorrecto debilita el sistema natural de defensa y curación del cuerpo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Author Section -->
+    <section class="py-24 bg-slate-950">
+        <div class="container mx-auto px-6">
+            <div class="bg-slate-900 p-8 md:p-16 rounded-3xl border-2 border-black flex flex-col md:flex-row items-center gap-12 reveal">
+                <div class="w-full md:w-1/3">
+                    <img src="https://i.ibb.co/G1jW9nQ/IMG-2597.jpg" alt="Pritam Jagtap" class="w-full aspect-square object-cover rounded-2xl grayscale hover:grayscale-0 transition-all duration-500 border-4 border-black">
+                </div>
+                <div class="w-full md:w-2/3 space-y-6">
+                    <h2 class="text-3xl md:text-4xl font-black text-white text-3d">Pritam Jagtap y <span class="text-green-500">DigitalConfvisions</span></h2>
+                    <p class="text-lg text-slate-400">
+                        Esta guía es un esfuerzo sincero por el bienestar humano. Pritam Jagtap y el equipo de <span class="text-green-500 font-bold">DigitalConfvisions</span> trabajan para brindar información útil combinando la tecnología moderna con la sabiduría antigua.
+                    </p>
+                    <div class="pt-4">
+                        <a href="https://calendly.com/jagtappritam73/new-meeting" target="_blank" class="inline-flex items-center gap-3 bg-green-600 text-white px-8 py-4 rounded-lg font-bold transition-all hover:bg-green-700 shadow-lg shadow-black border-2 border-black">
+                            <i data-lucide="message-square" class="w-5 h-5"></i>
+                            Reservar una sesión de consulta
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 bg-green-600 text-white relative overflow-hidden border-b-2 border-black">
+        <div class="absolute top-0 left-0 w-full h-full opacity-10">
+            <div class="absolute top-10 left-10 w-64 h-64 bg-white rounded-full blur-3xl"></div>
+            <div class="absolute bottom-10 right-10 w-96 h-96 bg-white rounded-full blur-3xl"></div>
+        </div>
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <div class="max-w-3xl mx-auto space-y-8 reveal">
+                <h2 class="text-5xl md:text-7xl font-black tracking-tight text-3d">
+                    Comienza tu viaje hacia la salud
+                </h2>
+                <p class="text-green-50 text-xl">El conocimiento es poder. Obtén tu copia digital hoy mismo.</p>
+                <a href="https://prityaa379.gumroad.com/l/mmetwp" class="inline-block bg-white text-green-600 px-12 py-6 rounded-xl font-bold text-2xl hover:bg-green-50 transition-all shadow-2xl border-4 border-black">
+                    Obtener la guía
+                </a>
+                <p class="text-green-100 text-sm font-medium italic">Disponibilidad digital inmediata</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-16 border-t-2 border-black bg-slate-950">
+        <div class="container mx-auto px-6 text-center">
+            <div class="text-2xl font-black mb-8">
+                <span class="text-white">PRIMAL</span><span class="text-green-500">OS</span>
+            </div>
+            
+            <div class="flex flex-col items-center mb-10">
+                <img src="https://i.ibb.co/G1jW9nQ/IMG-2597.jpg" alt="Pritam Jagtap" class="w-20 h-20 object-cover rounded-full grayscale mb-4 border-2 border-black">
+                <p class="text-white font-bold text-lg">Pritam Jagtap</p>
+                <p class="text-slate-500 text-sm">Una iniciativa dedicada a la salud humana.</p>
+            </div>
+
+            <div class="pt-8 border-t border-black/20">
+                <p class="text-slate-600 font-bold tracking-widest uppercase text-[10px]">digitalconfvision all right reserve 2025</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // Breathing Game Logic
+        const instruction = document.getElementById('breath-instruction');
+        const timerDisplay = document.getElementById('breath-timer');
+        const heroSection = document.getElementById('hero-section');
+        let isInhaling = true;
+        let toggleCount = 0;
+        let breathsRemaining = 3;
+        let hasScrolled = false;
+
+        function skipBreathing() {
+            if (!hasScrolled) {
+                hasScrolled = true;
+                clearInterval(breathingInterval);
+                heroSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        const breathingInterval = setInterval(() => {
+            if (isInhaling) {
+                instruction.innerText = "Exhala";
+                instruction.style.opacity = "0.5";
+                setTimeout(() => instruction.style.opacity = "1", 100);
+            } else {
+                instruction.innerText = "Inhala";
+                instruction.style.opacity = "0.5";
+                setTimeout(() => instruction.style.opacity = "1", 100);
+                
+                // Update countdown after a full cycle
+                breathsRemaining--;
+                if (breathsRemaining > 0) {
+                    timerDisplay.innerText = `Faltan ${breathsRemaining} respiraciones para más información`;
+                } else {
+                    timerDisplay.innerText = `Prepárate...`;
+                }
+            }
+            
+            isInhaling = !isInhaling;
+            toggleCount++;
+
+            // After 3 full breaths (6 toggles)
+            if (toggleCount >= 6 && !hasScrolled) {
+                hasScrolled = true;
+                clearInterval(breathingInterval);
+                heroSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        }, 4000);
+
+        // Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
